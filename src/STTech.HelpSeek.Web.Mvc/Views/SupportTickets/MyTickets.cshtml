@@ -1,0 +1,95 @@
+@using STTech.HelpSeek.Web.Startup
+@{
+    ViewBag.Title = "Yêu cầu của tôi";
+    ViewBag.CurrentPageName = PageNames.MyTickets;
+}
+@section scripts
+{
+    <environment names="Development">
+        <script src="~/view-resources/Views/SupportTickets/MyTickets.js" asp-append-version="true"></script>
+    </environment>
+
+    <environment names="Staging,Production">
+        <script src="~/view-resources/Views/SupportTickets/MyTickets.js" asp-append-version="true"></script>
+    </environment>
+}
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-6">
+                <h1><i class="fas fa-ticket-alt mr-2"></i> Yêu cầu Hỗ trợ của tôi</h1>
+            </div>
+            <div class="col-sm-6 text-right">
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#CreateSupportTicketModal">
+                    <i class="fas fa-plus"></i> Gửi yêu cầu mới
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card card-outline card-info">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-filter"></i> Bộ lọc</h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <form id="MyTicketsSearchForm" class="form-inline">
+                            <div class="form-group mr-3 mb-2">
+                                <label for="MySearchKeyword" class="mr-2"><i class="fas fa-search"></i> Từ khóa:</label>
+                                <input type="text" id="MySearchKeyword" name="Keyword" class="form-control txt-search" placeholder="Tìm theo tiêu đề..." />
+                            </div>
+                            <div class="form-group mr-3 mb-2">
+                                <label for="MySearchStatus" class="mr-2"><i class="fas fa-tags"></i> Trạng thái:</label>
+                                <select id="MySearchStatus" name="Status" class="form-control">
+                                    <option value="">-- Tất cả --</option>
+                                    <option value="1">🟡 Chưa duyệt (Open)</option>
+                                    <option value="2">🔵 Đang xử lý (Processing)</option>
+                                    <option value="3">🟢 Đã duyệt (Closed)</option>
+                                </select>
+                            </div>
+                            <button type="button" class="btn btn-info btn-search mb-2">
+                                <i class="fas fa-search"></i> Tìm kiếm
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-list"></i> Danh sách yêu cầu đã gửi</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="MyTicketsTable" class="table table-striped table-bordered table-hover">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th></th>
+                                        <th>ID</th>
+                                        <th>Tiêu đề</th>
+                                        <th>Email</th>
+                                        <th>Trạng thái</th>
+                                        <th>Phản hồi từ Admin</th>
+                                        <th>Ngày gửi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

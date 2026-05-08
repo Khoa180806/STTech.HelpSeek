@@ -1,0 +1,139 @@
+@using STTech.HelpSeek.Web.Startup
+@{
+    ViewBag.Title = "Support Tickets";
+    ViewBag.CurrentPageName = PageNames.SupportTickets;
+}
+@section scripts
+{
+    <environment names="Development">
+        <script src="~/view-resources/Views/SupportTickets/Index.js" asp-append-version="true"></script>
+    </environment>
+
+    <environment names="Staging,Production">
+        <script src="~/view-resources/Views/SupportTickets/Index.js" asp-append-version="true"></script>
+    </environment>
+}
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-6">
+                <h1><i class="fas fa-headset mr-2"></i> Quản lý Yêu cầu Hỗ trợ</h1>
+            </div>
+            <div class="col-sm-6 text-right">
+                <span class="badge badge-info p-2"><i class="fas fa-info-circle"></i> Trang quản trị Admin</span>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card card-primary card-outline">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-filter"></i> Bộ lọc</h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <form id="SupportTicketsSearchForm" class="form-inline">
+                            <div class="form-group mr-3 mb-2">
+                                <label for="SearchKeyword" class="mr-2"><i class="fas fa-search"></i> Từ khóa:</label>
+                                <input type="text" id="SearchKeyword" name="Keyword" class="form-control txt-search" placeholder="Tìm theo tiêu đề..." />
+                            </div>
+                            <div class="form-group mr-3 mb-2">
+                                <label for="SearchStatus" class="mr-2"><i class="fas fa-tags"></i> Trạng thái:</label>
+                                <select id="SearchStatus" name="Status" class="form-control">
+                                    <option value="">-- Tất cả --</option>
+                                    <option value="1">🟡 Open (Chưa duyệt)</option>
+                                    <option value="2">🔵 Processing (Đang xử lý)</option>
+                                    <option value="3">🟢 Closed (Đã duyệt)</option>
+                                </select>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-search mb-2">
+                                <i class="fas fa-search"></i> Tìm kiếm
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-list"></i> Danh sách Ticket</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="SupportTicketsTable" class="table table-striped table-bordered table-hover">
+                                <thead class="thead-dark">
+                                    <tr>
+                                        <th></th>
+                                        <th>ID</th>
+                                        <th>Tiêu đề</th>
+                                        <th>Email</th>
+                                        <th>Trạng thái</th>
+                                        <th>Ảnh</th>
+                                        <th>Ngày tạo</th>
+                                        <th style="width: 250px">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal Duyệt/Phản hồi Ticket -->
+<div class="modal fade" id="ReviewTicketModal" tabindex="-1" role="dialog" aria-labelledby="ReviewTicketModalLabel" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header bg-gradient-success">
+                <h5 class="modal-title text-white" id="ReviewTicketModalLabel">
+                    <i class="fas fa-clipboard-check mr-2"></i> Duyệt & Phản hồi Ticket
+                </h5>
+                <button type="button" class="close text-white" data-bs-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="ReviewTicketForm">
+                <input type="hidden" id="ReviewTicketId" name="Id" />
+                <div class="modal-body">
+                    <div class="callout callout-info">
+                        <h5 id="ReviewTicketTitle"></h5>
+                        <p id="ReviewTicketDesc" class="text-muted"></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="ReviewTicketStatus"><i class="fas fa-exchange-alt"></i> Chuyển trạng thái <span class="text-danger">*</span></label>
+                        <select id="ReviewTicketStatus" name="Status" class="form-control" required>
+                            <option value="1">🟡 Open (Chưa duyệt)</option>
+                            <option value="2">🔵 Processing (Đang xử lý)</option>
+                            <option value="3">🟢 Closed (Đã duyệt)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="ReviewAdminResponse"><i class="fas fa-comment-medical"></i> Phản hồi cho người dùng</label>
+                        <textarea id="ReviewAdminResponse" name="AdminResponse" class="form-control" rows="4" placeholder="Nhập phản hồi / lý do duyệt / hướng dẫn xử lý..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i> Đóng
+                    </button>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-check"></i> Xác nhận duyệt
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
