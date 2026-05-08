@@ -37,7 +37,7 @@ Module **Support Ticket** cho phép người dùng gửi yêu cầu hỗ trợ k
 
 ### 2.1 Trang Admin — Quản lý Yêu cầu Hỗ trợ (`/SupportTickets`)
 
-![Trang quản lý Admin với bảng danh sách ticket, cột Email, nút Duyệt/Xóa](screenshots/admin_ticket_list.png)
+![Trang quản lý Admin với bảng danh sách ticket, cột Email, nút Duyệt/Xóa](../screenshots/admin_ticket_list.png)
 
 ### 2.2 Admin — Modal Duyệt & Phản hồi Ticket
 
