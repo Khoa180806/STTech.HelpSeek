@@ -37,19 +37,19 @@ Module **Support Ticket** cho phép người dùng gửi yêu cầu hỗ trợ k
 
 ### 2.1 Trang Admin — Quản lý Yêu cầu Hỗ trợ (`/SupportTickets`)
 
-![Trang quản lý Admin với bảng danh sách ticket, cột Email, nút Duyệt/Xóa](../screenshots/admin_ticket_list.png)
+![Trang quản lý Admin với bảng danh sách ticket, cột Email, nút Duyệt/Xóa](src/screenshots/admin_ticket_list.png)
 
 ### 2.2 Admin — Modal Duyệt & Phản hồi Ticket
 
-![Modal duyệt ticket với dropdown trạng thái và ô phản hồi](screenshots/admin_review_modal.png)
+![Modal duyệt ticket với dropdown trạng thái và ô phản hồi](src/screenshots/admin_review_modal.png)
 
 ### 2.3 Trang User — Yêu cầu của tôi (`/SupportTickets/MyTickets`)
 
-![Trang MyTickets của User hiển thị trạng thái và phản hồi từ Admin](screenshots/user_mytickets.png)
+![Trang MyTickets của User hiển thị trạng thái và phản hồi từ Admin](src/screenshots/user_mytickets.png)
 
 ### 2.4 Modal Gửi Yêu cầu Hỗ trợ (Floating Button)
 
-![Modal gửi ticket với ô Tiêu đề, Email, Mô tả và Ảnh đính kèm](screenshots/user_create_modal.png)
+![Modal gửi ticket với ô Tiêu đề, Email, Mô tả và Ảnh đính kèm](src/screenshots/user_create_modal.png)
 
 ---
 
